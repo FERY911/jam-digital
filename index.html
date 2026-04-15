@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jam Digital Weton Jawa</title>
+  <link rel="stylesheet" href="jam-ext.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Dekorasi Sudut -->
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- Label Sistem -->
+    <div class="system-label">&#9632; KRONOS SYSTEM v2.0 &#9632;</div>
+
+    <!-- JAM UTAMA -->
+    <div class="time-row">
+      <span class="seg" id="jam">00</span>
+      <span class="colon">:</span>
+      <span class="seg" id="menit">00</span>
+      <span class="colon">:</span>
+      <span class="seg" id="detik">00</span>
+    </div>
+
+    <!-- Progress Bar Detik -->
+    <div class="bar-wrap">
+      <div class="bar-track">
+        <div class="bar-fill" id="sec-bar"></div>
+      </div>
+      <div class="bar-labels">
+        <span>00</span>
+        <span>DETIK</span>
+        <span>59</span>
+      </div>
+    </div>
+
+    <!-- TANGGAL -->
+    <div class="date-card">
+      <div class="day-name" id="hari-nama">---</div>
+      <div class="date-full" id="tgl-lengkap">-- --- ----</div>
+    </div>
+
+    <!-- WETON JAWA -->
+    <div class="weton-card">
+      <div class="weton-head">
+        <div class="weton-badge">&#9670; Weton Jawa</div>
+        <div class="neptu-total">Neptu: <span id="total-neptu">--</span></div>
+      </div>
+      <div class="weton-main" id="weton-nama">--- + ---</div>
+      <div class="weton-grid">
+        <div class="wc">
+          <div class="wc-lbl">HARI JAWA</div>
+          <div class="wc-val" id="hari-jawa">---</div>
+        </div>
+        <div class="wc">
+          <div class="wc-lbl">PASARAN</div>
+          <div class="wc-val" id="pasaran">---</div>
+        </div>
+        <div class="wc">
+          <div class="wc-lbl">NEPTU HARI</div>
+          <div class="wc-val" id="neptu-hari">-</div>
+        </div>
+        <div class="wc">
+          <div class="wc-lbl">NEPTU PASARAN</div>
+          <div class="wc-val" id="neptu-pasaran">-</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="jam-ext.js"></script>
+</body>
+</html>

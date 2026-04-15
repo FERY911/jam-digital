@@ -1,0 +1,279 @@
+/* ================================
+   STYLE.CSS — Jam Digital Weton
+   Tema: Retro-Futuristic Neon
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #04040c;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ---- CONTAINER ---- */
+.container {
+  background: linear-gradient(145deg, #070711 0%, #0d0d1a 60%, #070711 100%);
+  border: 0.5px solid rgba(0, 220, 180, 0.15);
+  border-radius: 20px;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Grid Background */
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 200, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 200, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* Scanlines */
+.container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.07) 3px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- CORNER DECORATIONS ---- */
+.corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 3;
+}
+.corner.tl { top: 12px; left: 12px; border-top: 1.5px solid rgba(0,220,180,.5); border-left: 1.5px solid rgba(0,220,180,.5); }
+.corner.tr { top: 12px; right: 12px; border-top: 1.5px solid rgba(0,220,180,.5); border-right: 1.5px solid rgba(0,220,180,.5); }
+.corner.bl { bottom: 12px; left: 12px; border-bottom: 1.5px solid rgba(0,220,180,.5); border-left: 1.5px solid rgba(0,220,180,.5); }
+.corner.br { bottom: 12px; right: 12px; border-bottom: 1.5px solid rgba(0,220,180,.5); border-right: 1.5px solid rgba(0,220,180,.5); }
+
+/* ---- ALL INNER ELEMENTS ---- */
+.system-label,
+.time-row,
+.bar-wrap,
+.date-card,
+.weton-card {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- SYSTEM LABEL ---- */
+.system-label {
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: rgba(0, 220, 180, 0.45);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ---- TIME ROW ---- */
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.seg {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(52px, 16vw, 82px);
+  font-weight: 900;
+  color: #00ddb4;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-shadow:
+    0 0 8px rgba(0, 221, 180, 0.9),
+    0 0 28px rgba(0, 221, 180, 0.4),
+    0 0 60px rgba(0, 221, 180, 0.15);
+  animation: flicker 9s infinite;
+}
+
+.colon {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(36px, 10vw, 58px);
+  font-weight: 700;
+  color: #00ddb4;
+  line-height: 1;
+  padding: 0 2px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 8px rgba(0, 221, 180, 0.9);
+  animation: blink-colon 1s step-start infinite;
+}
+
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.85; }
+  97% { opacity: 1; }
+  98% { opacity: 0.9; }
+}
+
+@keyframes blink-colon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.1; }
+}
+
+/* ---- PROGRESS BAR DETIK ---- */
+.bar-wrap {
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 18px;
+}
+
+.bar-track {
+  height: 3px;
+  background: rgba(0, 220, 180, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ddb4, #00ffcc);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(0, 221, 180, 0.6);
+  transition: width 0.5s linear;
+}
+
+.bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.bar-labels span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(0, 220, 180, 0.3);
+}
+
+/* ---- DATE CARD ---- */
+.date-card {
+  background: rgba(0, 220, 180, 0.04);
+  border: 0.5px solid rgba(0, 220, 180, 0.15);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 14px;
+}
+
+.day-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #00ddb4;
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px rgba(0, 221, 180, 0.5);
+  margin-bottom: 5px;
+}
+
+.date-full {
+  font-size: 13px;
+  color: rgba(0, 220, 180, 0.55);
+  letter-spacing: 2px;
+}
+
+/* ---- WETON CARD ---- */
+.weton-card {
+  background: rgba(255, 160, 50, 0.04);
+  border: 0.5px solid rgba(255, 160, 50, 0.2);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.weton-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.weton-badge {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(255, 160, 50, 0.5);
+  text-transform: uppercase;
+}
+
+.neptu-total {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffa032;
+  text-shadow: 0 0 8px rgba(255, 160, 50, 0.5);
+  padding: 3px 10px;
+  border: 0.5px solid rgba(255, 160, 50, 0.3);
+  border-radius: 6px;
+}
+
+.weton-main {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(16px, 5vw, 22px);
+  font-weight: 700;
+  color: #ffa032;
+  letter-spacing: 2px;
+  text-shadow: 0 0 12px rgba(255, 160, 50, 0.5);
+  margin-bottom: 12px;
+}
+
+.weton-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.wc {
+  background: rgba(255, 160, 50, 0.06);
+  border: 0.5px solid rgba(255, 160, 50, 0.12);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.wc-lbl {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(255, 160, 50, 0.4);
+  margin-bottom: 4px;
+}
+
+.wc-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 160, 50, 0.85);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 480px) {
+  .container { padding: 2rem 1.2rem 1.5rem; }
+}
